@@ -1,4 +1,8 @@
 from dataclasses import dataclass
+import numbers
+from typing import Optional 
+from typing import Callable
+from unicodedata import name
 
 
 # car is class and pass indecates that currently this class is empty and we will add functionality to it later
@@ -115,3 +119,46 @@ if result:
     print(result)
 else:
     print("Part not found")
+
+
+    ### day 2 workshop ###
+
+
+def add(a : int, b : int) -> int:
+    return a + b
+
+print(add(5.1, 3))  # Output: 8
+
+def get_name(id: int)-> Optional[str]:
+    if id == 1:
+        return "Alice"
+    elif id == 2:
+        return "Bob"
+    else:
+        return None
+
+print(get_name(5))  # Output: None
+print(get_name(2).upper())  # Output: ALICE
+
+def apply_operation(a: int, b: int, operation: Callable[[int, int], int]) -> int:
+    return operation(a, b)
+
+print(apply_operation(5, 3, lambda x, y: x + y))  # Output: 8
+print(apply_operation(5, 3, lambda x, y: x * y))  # Output: 15
+
+def calculate_avarage(numbers : list[float]) -> float:
+    if len(numbers) == 0 or not all(isinstance(x, (int, float)) for x in numbers):
+        return 0.0
+    total = sum(numbers)
+    return total/ len(numbers)
+
+def get_tudent(name: str, numbers: list[float]) -> dict:
+    average = calculate_avarage(numbers)
+    return {
+        "name": name,
+        "average": average
+    }
+student = get_tudent("Alice", [85.5, 90.0, 78.5])
+print(get_tudent("Alice", [85.5, 90.0, 78.5]))  # Output: {'name': 'Alice', 'average': 84.66666666666667}   
+
+print(get_tudent("Bob", ["Aniket"]))  # Output: {'name': 'Bob', 'average': 0.0}
