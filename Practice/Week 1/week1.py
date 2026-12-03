@@ -162,3 +162,5 @@ student = get_tudent("Alice", [85.5, 90.0, 78.5])
 print(get_tudent("Alice", [85.5, 90.0, 78.5]))  # Output: {'name': 'Alice', 'average': 84.66666666666667}   
 
 print(get_tudent("Bob", ["Aniket"]))  # Output: {'name': 'Bob', 'average': 0.0}
+
+#### 3 day ####
